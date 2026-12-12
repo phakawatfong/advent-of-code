@@ -1,22 +1,21 @@
-# q2_input = "rygvvyyroyyoyggoyrryyyooorrrorovyryyvvvggygyryggyygvyggovogyoyrrrvgyyyogyvyyggvgrgryoygryorrroooyryogovyyyvgvoyoyrryyggrrvggyrogyvrgyoygvovvovvoyvrgrogoogrygvrgooyyrggvgyvvyoyggogogoyovroovovyrvrooyrgoggooyoyrrryygooyyoygrygvygvrooyvooogoyyyrogrrryvvoroyygyyygrryggryyrrroyogovoooyvyyooyyoooovvvyvoyryrrgyogorooooyryovygvvvorogrogogoyggvyvyyvovoggyoorvrvgoggoyrgygvggvrvygvyyvggvoogvrggrgyyroogooyoorgrovrggooggryovyyrorrvryrygorrgrrryooovorovvyryvyoooggovrggogoooyygvoyrgygygyrorogyovryoovroogogrrgryrogyvgryyyoyyyggggogrygvygvgryroovgogroovgrogyvyryggvvgrvrrgvryryrvgygyyoyooyvvygyvyrgvgyggoooovrroyvyoovyyggoggovovgooyrogoyorvyogygorgroyvoyoyygyryrrgyrygyogyyggorgoooorrorvrggyoogyvovogovygyygvorggyggrrgyyvvovgrryoggyggrogoyvgvyyrrgvgovryogyryyyyyyrvyvyvyygygyroovoyyrroryrvvvryrygogyovroyvgyrrryvgvogvyvgrooyrryyygyyyyygvvyygovororgvgvoorgyyggoyyvgyrvrvgyyrvgyoygvvrgygoygryorgyvoygyyrrvyyoygyryogogggvvogvgygrygogovrvvogvrrygooggvroygyoyoryygorvovgrrygvgyoyovggoogyrryrgvvyrvgoyyovoyoyrooyoyyyyovyrgyorvgovyygyyoooyovvyoyoorroryrygyooryyyvrovooyrr"
+# q1_input = "rygvvyyroyyoyggoyrryyyooorrrorovyryyvvvggygyryggyygvyggovogyoyrrrvgyyyogyvyyggvgrgryoygryorrroooyryogovyyyvgvoyoyrryyggrrvggyrogyvrgyoygvovvovvoyvrgrogoogrygvrgooyyrggvgyvvyoyggogogoyovroovovyrvrooyrgoggooyoyrrryygooyyoygrygvygvrooyvooogoyyyrogrrryvvoroyygyyygrryggryyrrroyogovoooyvyyooyyoooovvvyvoyryrrgyogorooooyryovygvvvorogrogogoyggvyvyyvovoggyoorvrvgoggoyrgygvggvrvygvyyvggvoogvrggrgyyroogooyoorgrovrggooggryovyyrorrvryrygorrgrrryooovorovvyryvyoooggovrggogoooyygvoyrgygygyrorogyovryoovroogogrrgryrogyvgryyyoyyyggggogrygvygvgryroovgogroovgrogyvyryggvvgrvrrgvryryrvgygyyoyooyvvygyvyrgvgyggoooovrroyvyoovyyggoggovovgooyrogoyorvyogygorgroyvoyoyygyryrrgyrygyogyyggorgoooorrorvrggyoogyvovogovygyygvorggyggrrgyyvvovgrryoggyggrogoyvgvyyrrgvgovryogyryyyyyyrvyvyvyygygyroovoyyrroryrvvvryrygogyovroyvgyrrryvgvogvyvgrooyrryyygyyyyygvvyygovororgvgvoorgyyggoyyvgyrvrvgyyrvgyoygvvrgygoygryorgyvoygyyrrvyyoygyryogogggvvogvgygrygogovrvvogvrrygooggvroygyoyoryygorvovgrrygvgyoyovggoogyrryrgvvyrvgoyyovoyoyrooyoyyyyovyrgyorvgovyygyyoooyovvyoyoorroryrygyooryyyvrovooyrr"
 
 q1_input = "rybryb" # testcase --> rearrange 'rrbbyy' total dis -> 32
 walk_pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
 
-def get_steps_per_round(walk_string: str, starting_pos: int | None = None) -> dict[str, int]:
+def get_steps_per_round(walk_string: str, starting_pos: int) -> dict[str, int]:
     hash_map = {c: [] for c in walk_pattern}
-    if starting_pos is None:
-        starting_pos = 0 # start on r
     for c in walk_string:
+        pos = starting_pos
         step = 0
         while True:
-            starting_pos += 1
-            if starting_pos == len(walk_pattern):
-                starting_pos = 0 # reset starting_pos when end of STRING
+            pos += 1
+            if pos == len(walk_pattern):
+                pos = 0 # reset pos when end of STRING
 
             step += 1 # keep counting
-            if c == walk_pattern[starting_pos]:
+            if c == walk_pattern[pos]:
                 break # break from while force new walk with carried over steps
         hash_map[c].append(step)
     return hash_map
@@ -42,12 +41,20 @@ start_pos = 0
 remove_char_walk = q1_input
 while len(remove_char_walk) > 0:
     result = get_steps_per_round(remove_char_walk, start_pos)
-    print(f"result: {result}")
+    # print(f"result: {result}")
     c, start_pos = get_max_from_1st_ele(result)
     final_result.append((c, start_pos))
     remove_char_walk = remove_char_from_max_1st_ele(remove_char_walk, c)
-    print(f"remove_char_walk: {remove_char_walk}")
+    # print(f"remove_char_walk: {remove_char_walk}")
     print(f"final_result: {final_result}")
 
 
+final_sum = 0
+rearrange_string = ""
+for k,v in final_result:
+    rearrange_string += k
+    final_sum += v
 
+
+print(f"final_sum: {final_sum}")
+print(f"rearr: {rearrange_string}")
